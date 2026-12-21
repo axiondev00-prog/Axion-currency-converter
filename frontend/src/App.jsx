@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import logo from "./assets/axion_logo.png";
 
+const API = import.meta.env.VITE_API_URL || "";
+
 const QUICK_PAIRS = [
   ["USD", "NGN"],
   ["EUR", "NGN"],
@@ -76,14 +78,14 @@ export default function App() {
   const loadRates = useCallback(async () => {
     setRefreshing(true);
     try {
-      const res = await fetch("/api/rates");
+      const res = await fetch(`${API}/api/rates`);
       if (!res.ok) throw new Error(`Server responded ${res.status}`);
       const data = await res.json();
       setRates(data.rates);
       setUpdatedAt(data.updatedAt);
       setError("");
-    } catch (err) {
-      setError("Could not reach the server. " + err.message);
+    } catch {
+  setError("Rates are temporarily unavailable. Please try again shortly.");
     } finally {
       setRefreshing(false);
     }
@@ -213,6 +215,11 @@ export default function App() {
         Developed and Designed by{" "}
         <a href="https://devaxion.vercel.app" target="_blank" rel="noreferrer">
           AxionDev
+        </a>
+        <br />
+        Rates by{" "}
+        <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">
+          ExchangeRate-API
         </a>
         .
       </footer>
