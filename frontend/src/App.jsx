@@ -216,12 +216,6 @@ export default function App() {
         <a href="https://devaxion.vercel.app" target="_blank" rel="noreferrer">
           AxionDev
         </a>
-        <br />
-        Rates by{" "}
-        <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">
-          ExchangeRate-API
-        </a>
-        .
       </footer>
     </div>
   );
