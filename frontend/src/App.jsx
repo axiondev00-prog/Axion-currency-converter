@@ -210,9 +210,9 @@ export default function App() {
       </main>
 
       <footer className="credit">
-        Rates are indicative and update periodically. Data by{" "}
-        <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">
-          ExchangeRate-API
+        Developed and Designed by{" "}
+        <a href="https://devaxion.vercel.app" target="_blank" rel="noreferrer">
+          AxionDev
         </a>
         .
       </footer>
